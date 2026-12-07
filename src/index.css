@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #F8F7F4;
+  --color-studio: #FFFFFF;
+  --color-stone-soft: #EFECE6;
+  --color-stone-line: #E4E2DC;
+  --color-obsidian: #111111;
+  --color-ink: #141413;
+  --color-muted: #686660;
+  --color-vermilion: #D92B2B;
+  --color-vermilion-dark: #B91C1C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    text-wrap: balance;
+  }
+}
+
+/* Precision Leica-style optical range slider */
+input[type="range"].leica-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].leica-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #D6D3CB;
+  border-radius: 9999px;
+}
+
+input[type="range"].leica-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #141413;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].leica-slider:hover::-webkit-slider-thumb,
+input[type="range"].leica-slider:focus-visible::-webkit-slider-thumb {
+  background: #D92B2B;
+  transform: scale(1.12);
+}
+
+input[type="range"].leica-slider::-moz-range-track {
+  height: 2px;
+  background: #D6D3CB;
+  border-radius: 9999px;
+}
+
+input[type="range"].leica-slider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #141413;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+/* Dark viewfinder slider variant */
+input[type="range"].leica-slider-dark::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type="range"].leica-slider-dark::-webkit-slider-thumb {
+  background: #FFFFFF;
+  border: 2px solid #111111;
+}
+
+input[type="range"].leica-slider-dark:hover::-webkit-slider-thumb {
+  background: #D92B2B;
+}
+
+/* Subtle shutter flash animation */
+@keyframes shutterFlash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-shutter-flash {
+  animation: shutterFlash 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

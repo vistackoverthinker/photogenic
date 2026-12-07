@@ -1,0 +1,6 @@
+{
+  "name": "Photogenic",
+  "description": "Minimalist live camera posing viewfinder and curated photography guide for solo, couple, and group model photos.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
